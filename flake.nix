@@ -111,6 +111,7 @@
             go-task # task runner, drives taskfile.yml
             jq # used by `task nix-hash`
             cachix # push/pull the binary cache
+            (runCommand "bsd-sed" { } "mkdir -p $out/bin; ln -s /usr/bin/sed $out/bin/sed") # sed, BSD before stdenv gnused
           ];
 
           # mkShellNoCC already blanks SDKROOT and DEVELOPER_DIR but still
